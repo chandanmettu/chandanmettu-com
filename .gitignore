@@ -12,3 +12,7 @@ node_modules/
 /private/
 /reference/
 /source-images/
+
+# Mac Doctor: copy counts and the app waitlist stay on the server only
+mac-doctor/data/*
+!mac-doctor/data/.htaccess

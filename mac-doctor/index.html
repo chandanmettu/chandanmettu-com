@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mac Doctor · Chandan Mettu</title>
+  <meta name="description" content="Three health rings and one score for your Mac. One free prompt: your AI agent reads a week of what macOS already logs and tells you what is holding your Mac back.">
+  <meta name="theme-color" content="#06060a">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://chandanmettu.com/mac-doctor/">
+  <meta name="author" content="Chandan Mettu">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Chandan Mettu">
+  <meta property="og:url" content="https://chandanmettu.com/mac-doctor/">
+  <meta property="og:title" content="Mac Doctor: how healthy is your Mac?">
+  <meta property="og:description" content="Three rings, one score. One free prompt for Claude Code or Codex that reads what macOS already logs.">
+  <meta property="og:image" content="https://chandanmettu.com/mac-doctor/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@chandanmettu">
+  <link rel="icon" href="../assets/brand/chandan-mettu-icon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/brand/chandan-mettu-icon-180.png">
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./mac-doctor.css?v=1">
+  <script defer src="./mac-doctor.js?v=1"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the page</a>
+
+  <header class="bar">
+    <a class="brand" href="../" aria-label="Chandan Mettu, home">
+      <img src="../assets/brand/chandan-mettu-icon-180.png" width="32" height="32" alt="">
+      <span>Chandan Mettu</span>
+    </a>
+    <a class="bar-cta" href="#prompt">Get the prompt</a>
+  </header>
+
+  <main id="main">
+    <!-- 1. Hero -->
+    <section class="hero" aria-labelledby="title">
+      <div class="hero-copy">
+        <p class="eyebrow"><i></i>Mac Doctor · free prompt</p>
+        <h1 id="title">How healthy is your Mac?</h1>
+        <p class="lead">Three rings, one score. Your AI agent reads a week of what macOS already logs, and tells you what is holding your Mac back.</p>
+        <div class="actions">
+          <button class="btn primary" type="button" data-copy>Copy the prompt</button>
+          <a class="btn ghost" href="#mine">See mine</a>
+        </div>
+      </div>
+
+      <figure class="rings-wrap" aria-label="My Mac's health score: 83. Memory 73%, CPU 81%, battery 88%.">
+        <svg class="rings" viewBox="0 0 760 760" aria-hidden="true">
+          <defs>
+            <linearGradient id="gm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff6a7f"/><stop offset="1" stop-color="#ff2d6a"/></linearGradient>
+            <linearGradient id="gc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a6f53c"/><stop offset="1" stop-color="#35e68f"/></linearGradient>
+            <linearGradient id="gb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4fd6ff"/><stop offset="1" stop-color="#4f8bff"/></linearGradient>
+            <filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="16"/></filter>
+          </defs>
+          <g transform="rotate(-90 380 380)" fill="none" stroke-linecap="round" stroke-width="52">
+            <circle cx="380" cy="380" r="320" stroke="#ff3b6b" stroke-opacity=".13"/>
+            <circle cx="380" cy="380" r="250" stroke="#22e3a0" stroke-opacity=".12"/>
+            <circle cx="380" cy="380" r="180" stroke="#47d7ff" stroke-opacity=".12"/>
+            <g filter="url(#glow)" opacity=".5">
+              <circle class="arc" cx="380" cy="380" r="320" stroke="url(#gm)" data-pct="73"/>
+              <circle class="arc" cx="380" cy="380" r="250" stroke="url(#gc)" data-pct="81"/>
+              <circle class="arc" cx="380" cy="380" r="180" stroke="url(#gb)" data-pct="88"/>
+            </g>
+            <circle class="arc" cx="380" cy="380" r="320" stroke="url(#gm)" data-pct="73"/>
+            <circle class="arc" cx="380" cy="380" r="250" stroke="url(#gc)" data-pct="81"/>
+            <circle class="arc" cx="380" cy="380" r="180" stroke="url(#gb)" data-pct="88"/>
+          </g>
+        </svg>
+        <figcaption class="score"><b data-count="83">83</b><span>Health</span></figcaption>
+      </figure>
+    </section>
+
+    <!-- 2. My week -->
+    <section class="block" id="mine" aria-labelledby="mine-title">
+      <div class="head">
+        <p class="kicker">My week · 30 Nov to 8 Dec</p>
+        <h2 id="mine-title">My MacBook Air scored 83.</h2>
+        <p class="sub">M4, 16 GB, 256 GB. It runs my whole AI team: two Claude apps and Codex, often at once.</p>
+      </div>
+
+      <div class="cards">
+        <article class="card" data-tone="mem">
+          <p class="k"><i></i>Memory</p>
+          <p class="v">73<small>%</small></p>
+          <p class="d">Free of pressure. It was under pressure 27% of the week, and swap peaked at 8.55 GB.</p>
+        </article>
+        <article class="card" data-tone="cpu">
+          <p class="k"><i></i>CPU</p>
+          <p class="v">81<small>%</small></p>
+          <p class="d">Headroom on busy stretches. Typical load 7.7%, peak 50.7%. It never overheated.</p>
+        </article>
+        <article class="card" data-tone="bat">
+          <p class="k"><i></i>Battery</p>
+          <p class="v">88<small>%</small></p>
+          <p class="d">Capacity left after 207 charge cycles.</p>
+        </article>
+      </div>
+
+      <div class="verdict">
+        <div>
+          <p class="kicker red">What's holding it back</p>
+          <h3>Memory. The chip is barely working.</h3>
+          <p class="sub">16 GB runs out when two Claude apps and a browser are open together. That one number decides my next Mac.</p>
+        </div>
+        <div class="ram" role="list" aria-label="Who holds my RAM, average while open">
+          <p class="ram-title">Who holds my RAM <span>average while open</span></p>
+          <div class="row" role="listitem"><span>Claude</span><b style="--w:.31"></b><em>5.0 GB</em></div>
+          <div class="row" role="listitem"><span>Ardia (browser)</span><b style="--w:.30"></b><em>4.8 GB</em></div>
+          <div class="row" role="listitem"><span>Claude Admin</span><b style="--w:.16"></b><em>2.6 GB</em></div>
+          <p class="ram-foot">Out of 16 GB. Peaks: Ardia 15.1 GB, Claude Admin 12.7 GB, Claude 11.8 GB.</p>
+        </div>
+      </div>
+
+      <p class="formula">Score = 35% memory + 25% CPU + 25% battery + 15% heat (100 if it never got hot enough to slow down).</p>
+    </section>
+
+    <!-- 3. The prompt -->
+    <section class="block" id="prompt" aria-labelledby="prompt-title">
+      <div class="head">
+        <p class="kicker">Run it on yours</p>
+        <h2 id="prompt-title">One prompt. Five minutes.</h2>
+      </div>
+
+      <ol class="steps">
+        <li><b>1</b><span>Copy the prompt.</span></li>
+        <li><b>2</b><span>Paste it into Claude Code or Codex on your Mac.</span></li>
+        <li><b>3</b><span>Get your rings, your score and the one thing to fix.</span></li>
+      </ol>
+
+      <div class="prompt">
+        <div class="prompt-bar">
+          <span>mac-doctor prompt</span>
+          <button class="btn small" type="button" data-copy>Copy</button>
+        </div>
+<pre id="promptText">Be my Mac Doctor. Check my Mac's health from the records macOS already keeps, then show me the result as one page.
+
+Rules: read only. No sudo, no password, install nothing, change or delete nothing. Work in a temp folder and remove your copies at the end. If something can't be read, say so and carry on.
+
+1. Specs: model, chip, RAM, storage and free space (system_profiler SPHardwareDataType, df -H /), uptime.
+
+2. The last 7 days, from the power log. Copy /private/var/db/powerlog/Library/BatteryLife/CurrentPowerlog.PLSQL (with its -wal and -shm files) and the .PLSQL.gz files in its Archives folder to the temp folder, unzip, and read them with sqlite3. List the tables first; names can change between macOS versions. Useful ones:
+   - PLPerformanceAgent_EventPoint_SystemMemory: MemoryPressureLevel, SwapUsedSize
+   - PLCoalitionAgent_EventInterval_CoalitionInterval: cpu_time, energy, byteswritten per app
+   - PLBatteryAgent_EventBackward_Battery: level, temperature, plugged in
+   - PLXPCAgent_EventForward_ThermalLevel: times the Mac got hot enough to slow down
+   Drop impossible rows (more CPU time than all cores could give in that interval).
+
+3. Right now: memory_pressure, sysctl vm.swapusage, the 10 biggest apps by memory (top -l 1 -o mem), battery Maximum Capacity and Cycle Count (system_profiler SPPowerDataType), crash reports from the last 7 days (~/Library/Logs/DiagnosticReports).
+
+Score it with three rings:
+- Memory: % of memory readings at normal pressure.
+- CPU: 100 minus the 90th percentile of total CPU use (all apps' cpu_time per 15 minutes, as a share of every core).
+- Battery: Maximum Capacity %.
+Health score = 0.35 x Memory + 0.25 x CPU + 0.25 x Battery + 0.15 x Heat (100 with no thermal events, 50 with any), rounded.
+
+Show me one dark HTML page: three rings (memory outside, CPU middle, battery inside) with the score in the middle, then
+- the one thing holding my Mac back, in one sentence;
+- the 5 apps that used the most energy and the 5 that held the most memory;
+- swap peak, data written to the drive per day, crashes;
+- up to 3 things to do, each with what it costs me and what it gets me.
+
+Every number must come from my Mac; if you estimate, say so. Open the page when done and tell me my score in one line.</pre>
+      </div>
+
+      <ul class="safe">
+        <li><b>Reads only.</b> No sudo, no password. Nothing is installed, changed or deleted.</li>
+        <li><b>From macOS's own records.</b> The power log, memory, battery and crash reports your Mac already keeps.</li>
+        <li><b>Good to know.</b> Your agent sends what it reads to its AI model, like anything else you ask it.</li>
+      </ul>
+    </section>
+
+    <!-- 4. App waitlist -->
+    <section class="block app" id="app" aria-labelledby="app-title">
+      <div class="app-card">
+        <div>
+          <p class="kicker">Next</p>
+          <h2 id="app-title">Want it as a Mac app?</h2>
+          <p class="sub">If enough of you want it, I'll build it. Leave your email and I'll tell you when it's out.</p>
+        </div>
+        <form class="join" id="join" novalidate>
+          <label class="sr" for="email">Email</label>
+          <input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" required maxlength="254">
+          <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="btn primary" type="submit">Notify me</button>
+          <p class="note" id="joinNote" aria-live="polite">Only used to tell you when the app is out.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Built by <a href="../">Chandan Mettu</a> and his AI team. <a href="https://x.com/chandanmettu">@chandanmettu</a></p>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

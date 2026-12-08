@@ -19,6 +19,7 @@ The live source for Chandan Mettu's personal website.
 | `/profile/` | `profile/index.html` | Extended profile and resume-style record |
 | `/v1/` | `v1/index.html` | Compatibility redirect to the homepage |
 | `/404.html` | `404.html` | Not-found page |
+| `/mac-doctor/` | `mac-doctor/` | Mac Doctor: the health-rings demo report, the copy-paste prompt and the Mac app waitlist. `api.php` counts prompt copies and keeps the waitlist in `mac-doctor/data/` (blocked by its `.htaccess`, ignored by git). Counts: `/mac-doctor/api.php?action=stats`; the emails are only in `data/waitlist.csv` on the server |
 | `/lab/` | `lab/` | The Lab: a gallery of coursework builds. Cards are written into `lab/index.html` from `lab/builds.json` by `node lab/build.mjs` (run it after editing the list, `lab.css`, `lab.js` or `render.js`; it also re-stamps `?v=`). Each build lives at `/lab/<slug>/`; `reynolds-pipe/` is exported from `Under Development/Reynolds Pipe 3D` with its `tools/export.py`, never hand-edited |
 
 The homepage uses a circular selector for work and interests, palette transitions, profile-specific
