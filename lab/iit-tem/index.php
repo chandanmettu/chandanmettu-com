@@ -1,11 +1,10 @@
 <?php
 // The IIT TEM simulator, behind a password. Not listed in The Lab or the sitemap, and marked noindex.
 //
-// This repository is public, so nothing private is in it: the report, the simulator and the password's hash live on the
+// This repository is public, so nothing private is in it: the simulator and the password's hash live on the
 // server only, in private/iit-tem/ beside public_html (never inside it). Without that folder this page says it is not set up.
 //   private/iit-tem/config.php      returns ['salt' => ..., 'hash' => ...]   (PBKDF2, made by the project's site/pack.py)
-//   private/iit-tem/report.html     what opens first
-//   private/iit-tem/simulator.html  optional: until it is there, its link says so
+//   private/iit-tem/simulator.html  the simulator, one self-contained page
 //   private/iit-tem/tries.json      wrong tries, written by this page
 
 const PER_VISITOR = 6;      // wrong tries from one address in 15 minutes
@@ -70,7 +69,7 @@ if (!$in) {
     ftruncate($f, 0); rewind($f); fwrite($f, json_encode($tries)); fflush($f);
     flock($f, LOCK_UN); fclose($f);
   }
-  page('Private page', '<h1>This page is private</h1><p>Enter the password you were given.</p>' . ($say ? '<p class="bad" role="alert">' . $say . '</p>' : '')
+  page('Private page', '<h1>TEM simulator</h1><p>This page is private. Enter the password you were given.</p>' . ($say ? '<p class="bad" role="alert">' . $say . '</p>' : '')
     . '<form method="post" action="/lab/iit-tem/"><label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" autocapitalize="none" required autofocus><button>Open</button></form>', $code);
 }
 
@@ -82,10 +81,9 @@ if (isset($_GET['out'])) {
 }
 session_write_close();   // a 10 MB page must not hold the session
 
-$what = ($_GET['open'] ?? '') === 'simulator' ? 'simulator' : 'report';
-$file = "$dir/$what.html";
+$file = "$dir/simulator.html";
 if (!is_file($file)) {
-  page('Not here yet', '<h1>Not here yet</h1><p>The simulator will open from this page once IIT Hyderabad has given written permission for its images and procedures.</p><p><a href="/lab/iit-tem/">Back to the report</a></p>', 404);
+  page('Not here yet', '<h1>Not here yet</h1><p>The simulator is not on the server.</p>', 503);
 }
 $tag = '"' . filemtime($file) . '-' . filesize($file) . '"';
 header("ETag: $tag");
